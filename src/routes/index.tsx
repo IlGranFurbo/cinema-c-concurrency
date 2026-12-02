@@ -79,11 +79,15 @@ function Cinema() {
     // Quando non restano gruppi liberi, le richieste successive riprovano un gruppo già occupato.
     const requestGroups: string[][] = []
     let remainingSeats = [...selectedSeats]
+    const groupSizePattern = [1, 2, 3, 4]
+    for (let index = groupSizePattern.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1))
+      ;[groupSizePattern[index], groupSizePattern[randomIndex]] = [groupSizePattern[randomIndex], groupSizePattern[index]]
+    }
     for (let customer = 0; customer < 50; customer++) {
       if (remainingSeats.length > 0) {
-        const maximumSize = Math.min(4, remainingSeats.length)
-        const minimumSize = 1
-        const groupSize = Math.floor(Math.random() * (maximumSize - minimumSize + 1)) + minimumSize
+        const requestedSize = groupSizePattern[customer % groupSizePattern.length]
+        const groupSize = Math.min(requestedSize, remainingSeats.length)
         requestGroups.push(remainingSeats.splice(0, groupSize))
       } else {
         requestGroups.push([...requestGroups[Math.floor(Math.random() * requestGroups.length)]])
