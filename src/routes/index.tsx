@@ -160,7 +160,7 @@ function Cinema() {
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
         <aside aria-label="Indice delle slide" className="order-2 flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-sm border border-border bg-card p-2 md:order-1">
-          {slides.map((item, index) => <button key={item.section} onClick={() => setSlide(index)} aria-current={slide === index ? 'step' : undefined} title={item.title} className={`min-w-[38px] rounded-sm px-3 py-2 text-left font-mono text-[10px] transition ${slide === index ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>{String(index + 1).padStart(2, '0')}</button>)}
+          {slides.map((item, index) => <button key={item.section} onClick={() => setSlide(index)} aria-current={slide === index ? 'step' : undefined} title={item.title} className={`min-w-[48px] flex-1 justify-center rounded-sm px-4 py-3 text-center font-mono text-xs transition ${slide === index ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>{String(index + 1).padStart(2, '0')}</button>)}
         </aside>
         <div className="order-1 flex items-center gap-2 md:order-2">
         <div aria-label={`Slide ${slide + 1} di ${slides.length}`} className="grid flex-1 grid-cols-15 gap-1">
