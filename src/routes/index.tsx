@@ -82,7 +82,7 @@ function Cinema() {
     for (let customer = 0; customer < 50; customer++) {
       if (remainingSeats.length > 0) {
         const maximumSize = Math.min(4, remainingSeats.length)
-        const minimumSize = maximumSize === 1 ? 1 : 2
+        const minimumSize = 1
         const groupSize = Math.floor(Math.random() * (maximumSize - minimumSize + 1)) + minimumSize
         requestGroups.push(remainingSeats.splice(0, groupSize))
       } else {
